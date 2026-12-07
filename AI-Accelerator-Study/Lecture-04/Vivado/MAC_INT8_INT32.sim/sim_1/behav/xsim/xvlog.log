@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/RESEARCH/AI_Accelerator/Lecture_04/RTL/mac_int8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mac_int8
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/RESEARCH/AI_Accelerator/Lecture_04/Testbecnh/tb_mac_int8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_mac_int8
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/RESEARCH/AI_Accelerator/Lecture_04/Vivado/MAC_INT8_INT32.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
