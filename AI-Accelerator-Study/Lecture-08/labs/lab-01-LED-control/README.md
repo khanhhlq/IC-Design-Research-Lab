@@ -9,9 +9,15 @@ Control four LEDs on the ZC706 evaluation board from the ARM Cortex-A9 Processin
 
 ## 2. LED Blink Demonstration
 
-<!-- To display the video inline, upload the MP4 via GitHub’s web README editor and insert the generated attachment URL on its own line here. -->
+<p align="center">
+  <img src="./Video/LED_Blink_on_ZC706.gif" width="400">
+</p>
 
-[**Watch LED Blink on ZC706 (MP4)**](./Video/LED_Blink_on_ZC706.mp4)
+<p align="center">
+  <em>LED blinking demonstration on ZC706.</em>
+</p>
+
+[Watch original video (MP4)](./Video/LED_Blink_on_ZC706.mp4)
 
 The demonstration shows LED blinking on the ZC706 board. Click the link to open the recorded video.
 
