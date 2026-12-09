@@ -9,24 +9,19 @@ Control four LEDs on the ZC706 evaluation board from the ARM Cortex-A9 Processin
 
 ## 2. LED Blink Demonstration
 
+<!-- To display the video inline, upload the MP4 via GitHub’s web README editor and insert the generated attachment URL on its own line here. -->
+
 [**Watch LED Blink on ZC706 (MP4)**](./Video/LED_Blink_on_ZC706.mp4)
 
 The demonstration shows LED blinking on the ZC706 board. Click the link to open the recorded video.
 
 ## 3. System Architecture
 
-```text
-ARM Cortex-A9 (PS)
-    C / Python
-         |
-      Linux UIO
-         |
-      AXI4-Lite
-         |
-   Custom IP (PL)
-         |
-      LED[3:0]
-```
+![ZC706 PS–PL LED control architecture](./Figures/system_architecture.png)
+
+The ARM Cortex-A9 application accesses the custom AXI4-Lite IP through Linux UIO and memory-mapped I/O. The four least significant bits of `slv_reg0` control the board LEDs.
+
+[LaTeX/TikZ source](./Figures/system_architecture.tex)
 
 ## 4. Hardware and Software Environment
 
@@ -49,6 +44,7 @@ ARM Cortex-A9 (PS)
 lab-01-LED-control/
 ├── Bitstream/      # FPGA configuration files
 ├── C/              # C implementation
+├── Figures/        # Architecture diagram and TikZ source
 ├── Python/         # Python implementation
 ├── Video/          # Hardware demonstration
 ├── Vivado/         # FPGA hardware design project
@@ -59,6 +55,7 @@ lab-01-LED-control/
 | --- | --- |
 | [Bitstream](./Bitstream/) | FPGA configuration files |
 | [C](./C/) | LED control using C |
+| [Figures](./Figures/) | System architecture and LaTeX/TikZ source |
 | [Python](./Python/) | LED control using Python |
 | [Video](./Video/) | Recorded LED blink demonstration |
 | [Vivado](./Vivado/) | Vivado hardware design project |

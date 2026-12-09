@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,fit,positioning,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  block/.style={draw, line width=.65pt, fill=white, align=center, minimum height=12mm, text width=27mm, inner sep=3pt},
+  boundary/.style={draw, line width=.8pt, inner xsep=5mm, inner ysep=5mm},
+  wire/.style={-{Latex[length=2.4mm]}, line width=.7pt},
+  every node/.style={text=black}
+]
+  \node[block] (app) at (0,1.65) {\textbf{C / Python}\\LED control};
+  \node[block] (uio) at (0,0) {Linux UIO\\\texttt{mmap()}};
+  \node[block] (psaxi) at (3.65,0) {PS AXI master\\\texttt{M\_AXI\_GP0}};
+  \node[block] (axi) at (9.4,0) {AXI\\SmartConnect};
+  \node[block, text width=30mm] (ip) at (9.4,-1.9) {\textbf{Custom IP}\\\texttt{slv\_reg0[3:0]}};
+  \node[block, text width=19mm] (led) at (14.0,-1.9) {Board LEDs\\\texttt{LED[3:0]}};
+  \draw[wire] (app) -- (uio);
+  \draw[wire] (uio) -- (psaxi);
+  \draw[wire] (psaxi) -- node[above,font=\sffamily\scriptsize] {AXI} (axi);
+  \draw[wire] (axi) -- node[right,font=\sffamily\scriptsize] {AXI4-Lite} (ip);
+  \draw[wire] (ip) -- node[above,font=\sffamily\scriptsize] {4 bits} (led);
+  \begin{scope}[on background layer]
+    \node[boundary,fit=(app)(uio)(psaxi)] (ps) {};
+    \node[boundary,fit=(axi)(ip)] (pl) {};
+  \end{scope}
+  \node[anchor=south west,font=\sffamily\bfseries\small] at (ps.north west) {Processing System (PS)};
+  \node[anchor=south west,font=\sffamily\bfseries\small] at (pl.north west) {Programmable Logic (PL)};
+  \node[anchor=north,font=\sffamily\scriptsize,align=center] at (ip.south) [yshift=-8mm] {Base: \texttt{0x40000000}\\Offset: \texttt{0x00}};
+\end{tikzpicture}
+\end{document}
