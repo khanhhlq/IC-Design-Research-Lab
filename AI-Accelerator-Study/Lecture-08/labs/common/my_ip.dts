@@ -1,0 +1,24 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/amba_pl";
+
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+
+            my_ip@40000000 {
+                compatible = "generic-uio";
+
+                // Base Address: 0x40000000
+                // Address Range: 64 KB
+                reg = <0x40000000 0x10000>;
+
+                linux,uio-name = "MY_IP";
+                status = "okay";
+            };
+        };
+    };
+};
