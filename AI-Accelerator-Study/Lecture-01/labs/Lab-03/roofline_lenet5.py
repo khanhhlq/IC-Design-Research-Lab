@@ -23,7 +23,6 @@ print(f"Ridge Point: {CI_ridge:.4f} FLOP/Byte")
 print(f"Performance Limit: {P_lenet:.4f} GFLOP/s")
 
 
-
 # Generate Compute Intensity values
 CI = np.logspace(-1, 2, 1000)
 
@@ -93,5 +92,4 @@ plt.axvline(CI_ridge, color="gray",
 plt.tight_layout()
 
 # Save and display chart
-plt.savefig("roofline_lenet5.png", dpi=300)
 plt.show()
